@@ -1,10 +1,12 @@
 import sublime, sublime_plugin
 
-s = sublime.load_settings('ASPComment.sublime-settings')
+def settings():
+	# Load lazily: in ST3+ settings aren't available at import time.
+	return sublime.load_settings('ASPComment.sublime-settings')
 
 def isLineUncommented(line):
 	if (checkFirstChar(line, "'") or (len(line.lstrip()) == 0 and
-		s.get("comment_empty_lines") == False)):
+		settings().get("comment_empty_lines") == False)):
 		return 0
 
 	return 1
@@ -22,9 +24,9 @@ def addComment(line):
 	# IF the first character isn't a single quote OR double quotes are allowed
 	# AND the line is not empty or empty line are allowed
 	# THEN coment the line.
-	if ((not checkFirstChar(line, "'") or s.get("allow_double_comments")) and
-		(len(line.lstrip()) > 0 or s.get("comment_empty_lines"))):
-		if s.get("comment_after_indent"):
+	if ((not checkFirstChar(line, "'") or settings().get("allow_double_comments")) and
+		(len(line.lstrip()) > 0 or settings().get("comment_empty_lines"))):
+		if settings().get("comment_after_indent"):
 			# preserve indentation by adding quote between leading whitespace
 			# and rest of line
 			line = line[:len(line)-len(line.lstrip())] + "'" + line.lstrip()
@@ -43,8 +45,7 @@ def removeComment(line):
 
 class AspCommentAddCommentCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
-		view = sublime.active_window().active_view()
-		edit = view.begin_edit()
+		view = self.view
 
 		# Loop through each line in the selection
 		for region in view.sel():
@@ -52,13 +53,11 @@ class AspCommentAddCommentCommand(sublime_plugin.TextCommand):
 			newtext = '\n'.join(map(lambda line: addComment(line), view.substr(region).splitlines()))
 			view.replace(edit, region, newtext)
 
-		view.end_edit(edit)
 
 
 class AspCommentRemoveCommentCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
-		view = sublime.active_window().active_view()
-		edit = view.begin_edit()
+		view = self.view
 
 		# Loop through each line in the selection
 		for region in view.sel():
@@ -66,13 +65,11 @@ class AspCommentRemoveCommentCommand(sublime_plugin.TextCommand):
 			newtext = '\n'.join(map(lambda line: removeComment(line), view.substr(region).splitlines()))
 			view.replace(edit, region, newtext)
 
-		view.end_edit(edit)
 
 
 class AspCommentToggleCommentCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
-		view = sublime.active_window().active_view()
-		#edit = view.begin_edit()
+		view = self.view
 
 		# loop through each line in the selection
 		for region in view.sel():
@@ -90,4 +87,3 @@ class AspCommentToggleCommentCommand(sublime_plugin.TextCommand):
 							lines)))
 				view.replace(edit, region, newRegion)
 
-		#view.end_edit(edit)
