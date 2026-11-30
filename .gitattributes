@@ -1,0 +1,3 @@
+# Leave repository-only files out of the archive Package Control installs
+.gitattributes export-ignore
+.gitignore export-ignore
