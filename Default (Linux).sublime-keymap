@@ -1,5 +1,12 @@
 [
+	// Toggle Comment (all platforms) and Remove Comment (Windows only) have
+	// been bound by default since ASPComment's early releases and stay bound
+	// for existing users. Package Control advises against adding new default
+	// key bindings, so the others are commented-out suggestions: copy one
+	// into your own key bindings (Preferences: ASPComment Key Bindings) to
+	// use it.
 	//{ "keys": ["ctrl+'"], "command": "asp_comment_add_comment" },
 	//{ "keys": ["shift+ctrl+'"], "command": "asp_comment_remove_comment" },
-	{ "keys": ["ctrl+'"], "command": "asp_comment_toggle_comment" }
+	{ "keys": ["ctrl+'"], "command": "asp_comment_toggle_comment" },
+	//{ "keys": ["ctrl+k", "ctrl+'"], "command": "asp_comment_add_comment_at_selection" },
 ]
