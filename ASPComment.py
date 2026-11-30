@@ -5,27 +5,23 @@ def settings():
 	return sublime.load_settings('ASPComment.sublime-settings')
 
 def isLineUncommented(line):
-	if (checkFirstChar(line, "'") or (len(line.lstrip()) == 0 and
-		not settings().get("comment_empty_lines"))):
-		return 0
+	# A line is uncommented if it doesn't start with a single quote. Empty
+	# lines only count when empty lines are commented.
+	if checkFirstChar(line, "'"):
+		return False
 
-	return 1
+	return len(line.lstrip()) > 0 or bool(settings().get("comment_empty_lines"))
 
 def checkFirstChar(line, char):
-	line = line.lstrip()
-
-	if len(line) > 0:
-		if line[0] == char:
-			return 1
-
-	return 0
+	# Whether the first non-whitespace character of line is char
+	return line.lstrip().startswith(char)
 
 def indentLength(line):
 	return len(line) - len(line.lstrip())
 
 def canAddComment(line):
 	# IF the first character isn't a single quote OR double quotes are allowed
-	# AND the line is not empty or empty line are allowed
+	# AND the line is not empty or empty lines are allowed
 	# THEN the line can be commented.
 	return ((not checkFirstChar(line, "'") or settings().get("allow_double_comments")) and
 		(len(line.lstrip()) > 0 or settings().get("comment_empty_lines")))
