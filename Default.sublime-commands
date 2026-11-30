@@ -2,5 +2,21 @@
 	{ "caption": "ASPComment: Add Comment", "command": "asp_comment_add_comment" },
 	{ "caption": "ASPComment: Remove Comment", "command": "asp_comment_remove_comment" },
 	{ "caption": "ASPComment: Toggle Comment", "command": "asp_comment_toggle_comment" },
-	{ "caption": "ASPComment: Comment From Selection", "command": "asp_comment_add_comment_at_selection" }
+	{ "caption": "ASPComment: Comment From Selection", "command": "asp_comment_add_comment_at_selection" },
+	{
+		"caption": "Preferences: ASPComment Settings",
+		"command": "edit_settings",
+		"args": {
+			"base_file": "${packages}/ASPComment/ASPComment.sublime-settings",
+			"default": "{\n\t$0\n}\n"
+		}
+	},
+	{
+		"caption": "Preferences: ASPComment Key Bindings",
+		"command": "edit_settings",
+		"args": {
+			"base_file": "${packages}/ASPComment/Default ($platform).sublime-keymap",
+			"default": "[\n\t$0\n]\n"
+		}
+	}
 ]

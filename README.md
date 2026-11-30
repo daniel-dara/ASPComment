@@ -56,7 +56,7 @@ Adds a single quote at the start of the selection rather than the start of the l
 | Add Comment | none | none | none |
 | Comment From Selection | none | none | none |
 
-To see the defaults, use **Preferences > Package Settings > ASPComment > Key Bindings – Default**. To add your own, use **Key Bindings – User** rather than editing the default file. For example:
+To change them, use **Preferences > Package Settings > ASPComment > Key Bindings**, or **Preferences: ASPComment Key Bindings** in the Command Palette. This opens the defaults next to your own key bindings file; add your changes on the right rather than editing the defaults. For example:
 
 ```json
 [
@@ -66,7 +66,7 @@ To see the defaults, use **Preferences > Package Settings > ASPComment > Key Bin
 
 ## Configuration
 
-To change a setting, add it to your user settings file (**Preferences > Package Settings > ASPComment > Settings – User**). The defaults are:
+To change a setting, open **Preferences > Package Settings > ASPComment > Settings** (or **Preferences: ASPComment Settings** in the Command Palette) and add it to your settings on the right. The defaults are:
 
 ```json
 {
