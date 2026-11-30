@@ -26,9 +26,8 @@ New
   keeps the old mid-line behavior: it puts the quote at the start of the
   selection, commenting out the rest of the line. It's handy with column
   selections. It has no default key binding; run it from the Command
-  Palette or add one in your key bindings.
-- Remove Comment is now bound on macOS (Cmd+Shift+') and Linux
-  (Ctrl+Shift+'), as it already was on Windows (Ctrl+Shift+').
+  Palette or add one in your key bindings (the default key bindings
+  file suggests Ctrl+K, Ctrl+' or Cmd+K, Cmd+' on macOS).
 - Preferences > Package Settings > ASPComment now opens the default
   settings and key bindings next to your own, and both are also in the
   Command Palette as "Preferences: ASPComment Settings" and

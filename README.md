@@ -54,15 +54,17 @@ Adds a single quote at the start of the selection rather than the start of the l
 | Command | Windows | Linux | macOS |
 | --- | --- | --- | --- |
 | Toggle Comment | `Ctrl+'` | `Ctrl+'` | `Cmd+'` |
-| Remove Comment | `Ctrl+Shift+'` | `Ctrl+Shift+'` | `Cmd+Shift+'` |
+| Remove Comment | `Ctrl+Shift+'` | none | none |
 | Add Comment | none | none | none |
 | Comment From Selection | none | none | none |
+
+Package Control [advises packages not to add default key bindings](https://docs.sublimetext.io/guide/package-control/submitting.html), because there aren't enough keys to go round. The bindings above have been the defaults since ASPComment's early releases, so they're kept for existing users. Everything else is left unbound, with commented-out suggestions in the default key bindings file. As far as we know, none of these keys clash with Sublime Text's own default bindings.
 
 To change them, use **Preferences > Package Settings > ASPComment > Key Bindings**, or **Preferences: ASPComment Key Bindings** in the Command Palette. This opens the defaults next to your own key bindings file; add your changes on the right rather than editing the defaults. For example:
 
 ```json
 [
-	{ "keys": ["ctrl+k", "ctrl+'"], "command": "asp_comment_add_comment" }
+	{ "keys": ["ctrl+k", "ctrl+'"], "command": "asp_comment_add_comment_at_selection" }
 ]
 ```
 
