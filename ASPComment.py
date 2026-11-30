@@ -6,12 +6,12 @@ def settings():
 
 def isLineUncommented(line):
 	if (checkFirstChar(line, "'") or (len(line.lstrip()) == 0 and
-		settings().get("comment_empty_lines") == False)):
+		not settings().get("comment_empty_lines"))):
 		return 0
 
 	return 1
 
-def checkFirstChar(line, char, isToggle = False):
+def checkFirstChar(line, char):
 	line = line.lstrip()
 
 	if len(line) > 0:
