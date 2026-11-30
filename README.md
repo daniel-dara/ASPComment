@@ -14,7 +14,7 @@ ASPComment provides this functionality so that programmers of any language requi
 
 The default keymappings can be viewed by selecting <code>Preferences > Package Settings > ASPComment > Key Bindings - Default</code> from the SublimeText toolmenu. Changes to the keyboard shortcuts should be added to the corresponding "Key Bindings - User" file to override the default mappings rather than erase them.
 
-<b>Note:</b> By default, if no selection is made, any performed action is applied to the line the cursor is currently on.
+<b>Note:</b> The add, remove and toggle commands work on whole lines: every line a selection touches is affected, even if only part of it is selected. If no selection is made, the action is applied to the line the cursor is currently on. A selection that ends at the very start of a line (e.g. after <code>Shift+Down</code>) does not include that line.
 
 ## Add Comment
 
