@@ -34,6 +34,12 @@ Remove a single quote <code>'</code> from each line in the current selection tha
 
 Toggles comments on the current selection. If there is a single uncommented line, then the entire selection is commented. If all lines are commented, the comments are removed. Also note that empty lines are not commented.
 
+## Comment From Selection
+
+    asp_comment_add_comment_at_selection
+
+Add a single quote (<code>'</code>) at the start of the current selection rather than the start of the line, commenting out the rest of that line (and the whole of any further lines the selection covers). With a column (box) selection, this comments out the end of each line at the same column. With no selection, a single quote is inserted at the cursor. This command has no default key binding; run it from the Command Palette or add one in "Key Bindings - User".
+
 # Configuration
 
 ASPComment has three settings which modify its behavior. These settings can be modified by adding them to the file found at <code>Preferences > Package Settings > ASPComment > Settings - User</code> with the desired value.

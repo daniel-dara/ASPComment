@@ -125,3 +125,25 @@ class AspCommentToggleCommentCommand(sublime_plugin.TextCommand):
 
 			for line in reversed(lines):
 				toggle(view, edit, line)
+
+
+
+class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
+	# Comment out from the start of each selection to the end of its line, and
+	# any further lines the selection covers. With a column (box) selection this
+	# comments out the end of each line at the same column. With no selection,
+	# a single quote is inserted at the cursor.
+	def run(self, edit):
+		view = self.view
+
+		for region in reversed(list(view.sel())):
+			if region.empty():
+				view.insert(edit, region.begin(), "'")
+				continue
+
+			region = trimEnd(view, region)
+
+			for line in reversed(view.lines(region)):
+				# Only the part of the first line from the selection onwards
+				begin = max(line.begin(), region.begin())
+				addCommentToRegion(view, edit, sublime.Region(begin, line.end()))
