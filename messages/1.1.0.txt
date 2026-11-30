@@ -1,0 +1,35 @@
+ASPComment 1.1.0
+================
+
+Fixed
+-----
+
+- Add Comment and Remove Comment did nothing in Sublime Text 3 and 4.
+  They work again.
+- With no selection, Add and Remove now act on the line the cursor is on.
+
+Changed
+-------
+
+- Add, Remove and Toggle now always work on whole lines. Every line a
+  selection touches is commented or uncommented, even if only part of it
+  is selected. Previously, a selection starting mid-line put the quote in
+  the middle of the line.
+- A selection that ends at the very start of a line (for example after
+  Shift+Down) no longer includes that line.
+- Cursors and selections stay where they were after each command.
+
+New
+---
+
+- "ASPComment: Comment From Selection" (asp_comment_add_comment_at_selection)
+  keeps the old mid-line behavior: it puts the quote at the start of the
+  selection, commenting out the rest of the line. It's handy with column
+  selections. It has no default key binding; run it from the Command
+  Palette or add one in your key bindings.
+- Remove Comment is now bound on macOS (Cmd+Shift+') and Linux
+  (Ctrl+Shift+'), as it already was on Windows (Ctrl+Shift+').
+- Preferences > Package Settings > ASPComment now opens the default
+  settings and key bindings next to your own, and both are also in the
+  Command Palette as "Preferences: ASPComment Settings" and
+  "Preferences: ASPComment Key Bindings".
