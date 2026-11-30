@@ -7,6 +7,6 @@
 	// use it.
 	//{ "keys": ["cmd+'"], "command": "asp_comment_add_comment" },
 	//{ "keys": ["shift+cmd+'"], "command": "asp_comment_remove_comment" },
-	{ "keys": ["cmd+'"], "command": "asp_comment_toggle_comment" },
-	//{ "keys": ["cmd+k", "cmd+'"], "command": "asp_comment_add_comment_at_selection" },
+	{ "keys": ["cmd+'"], "command": "asp_comment_toggle_comment" }
+	//{ "keys": ["cmd+k", "cmd+'"], "command": "asp_comment_add_comment_at_selection" }
 ]
