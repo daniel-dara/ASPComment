@@ -8,22 +8,8 @@
 					{
 						"caption": "ASPComment",
 						"children": [
-							{
-								"caption": "Settings",
-								"command": "edit_settings",
-								"args": {
-									"base_file": "${packages}/ASPComment/ASPComment.sublime-settings",
-									"default": "{\n\t$0\n}\n"
-								}
-							},
-							{
-								"caption": "Key Bindings",
-								"command": "edit_settings",
-								"args": {
-									"base_file": "${packages}/ASPComment/Default ($platform).sublime-keymap",
-									"default": "[\n\t$0\n]\n"
-								}
-							}
+							{ "caption": "Settings", "command": "asp_comment_edit_settings", "args": { "kind": "settings" } },
+							{ "caption": "Key Bindings", "command": "asp_comment_edit_settings", "args": { "kind": "key_bindings" } }
 						]
 					}
 				]

@@ -178,6 +178,36 @@ class AspCommentToggleCommentCommand(sublime_plugin.TextCommand):
 
 
 
+class AspCommentEditSettingsCommand(sublime_plugin.WindowCommand):
+	# Open the package's default settings or key bindings next to the user's
+	# own file. Sublime Text 3 build 3124 and later have edit_settings, which
+	# shows both side by side; older builds (and Sublime Text 2) get the two
+	# files in ordinary tabs instead.
+	def run(self, kind="settings"):
+		if kind == "key_bindings":
+			platform = {"windows": "Windows", "osx": "OSX", "linux": "Linux"}[sublime.platform()]
+			name = "Default (%s).sublime-keymap" % platform
+			template = "[\n\t$0\n]\n"
+		else:
+			name = "ASPComment.sublime-settings"
+			template = "{\n\t$0\n}\n"
+
+		try:
+			build = int(sublime.version())
+		except ValueError:
+			build = 0
+
+		if build >= 3124:
+			self.window.run_command("edit_settings", {
+				"base_file": "${packages}/ASPComment/" + name,
+				"default": template
+			})
+		else:
+			for folder in ("ASPComment", "User"):
+				self.window.run_command("open_file", {"file": "${packages}/%s/%s" % (folder, name)})
+
+
+
 class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
 	# Comment out from the start of each selection to the end of its line, and
 	# any further lines the selection covers. With a column (box) selection this
