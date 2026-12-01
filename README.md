@@ -2,6 +2,8 @@
 
 ASPComment is a Sublime Text plugin for commenting and uncommenting lines with a single quote (`'`), the comment style used by Classic ASP, VBScript and Visual Basic. It can add, remove or toggle comments on every selected line.
 
+It works with Sublime Text 2, 3 and 4.
+
 ## ASPComment and Sublime's built-in Toggle Comment
 
 ASPComment was written in 2012 for Sublime Text 2, which had no built-in way to comment VBScript with single quotes: in ASP files its Toggle Comment only produced HTML comments (`<!-- -->`), which don't work inside `<% %>` blocks.
@@ -17,7 +19,7 @@ ASPComment is still useful if you want:
 ## Installation
 
 - **Package Control (recommended):** install [Package Control](https://packagecontrol.io/installation), then run **Package Control: Install Package** from the Command Palette and choose **ASPComment**.
-- **Manually:** clone or download this repository into a folder named `ASPComment` inside your Packages folder (**Preferences > Browse Packages...**). See the [Sublime Text packages documentation](https://www.sublimetext.com/docs/packages.html).
+- **Manually:** clone or download this repository into a folder inside your Packages folder (**Preferences > Browse Packages...**). Any folder name works, for example `ASPComment` or `ASPComment-main` from GitHub's zip download. See the [Sublime Text packages documentation](https://www.sublimetext.com/docs/packages.html).
 
 ## Commands
 
@@ -60,7 +62,7 @@ Adds a single quote at the start of the selection rather than the start of the l
 
 Package Control [advises packages not to add default key bindings](https://docs.sublimetext.io/guide/package-control/submitting.html), because there aren't enough keys to go round. The bindings above have been the defaults since ASPComment's early releases, so they're kept for existing users. Everything else is left unbound, with commented-out suggestions in the default key bindings file. As far as we know, none of these keys clash with Sublime Text's own default bindings.
 
-To change them, use **Preferences > Package Settings > ASPComment > Key Bindings**, or **Preferences: ASPComment Key Bindings** in the Command Palette. This opens the defaults next to your own key bindings file; add your changes on the right rather than editing the defaults. For example:
+To change them, use **Preferences > Package Settings > ASPComment > Key Bindings**, or **Preferences: ASPComment Key Bindings** in the Command Palette. This opens the defaults next to your own key bindings file; add your changes to your own file rather than editing the defaults. (On Sublime Text 2 and early Sublime Text 3 builds, before build 3124, the two files open as separate tabs instead.) For example:
 
 ```json
 [
@@ -70,7 +72,7 @@ To change them, use **Preferences > Package Settings > ASPComment > Key Bindings
 
 ## Configuration
 
-To change a setting, open **Preferences > Package Settings > ASPComment > Settings** (or **Preferences: ASPComment Settings** in the Command Palette) and add it to your settings on the right. The defaults are:
+To change a setting, open **Preferences > Package Settings > ASPComment > Settings** (or **Preferences: ASPComment Settings** in the Command Palette) and add it to your own settings file, which opens next to the defaults (or as a separate tab on Sublime Text 2 and early Sublime Text 3 builds). The defaults are:
 
 ```json
 {

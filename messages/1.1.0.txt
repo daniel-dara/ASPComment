@@ -7,6 +7,10 @@ Fixed
 - Add Comment and Remove Comment did nothing in Sublime Text 3 and 4.
   They work again.
 - With no selection, Add and Remove now act on the line the cursor is on.
+- In Sublime Text 3, ASPComment's settings were ignored. They now take
+  effect. With the default allow_double_comments: true, toggling a mix of
+  commented and uncommented lines now adds a second quote to the lines
+  that were already commented, as it already did in Sublime Text 4.
 
 Changed
 -------
@@ -17,7 +21,8 @@ Changed
   the middle of the line.
 - A selection that ends at the very start of a line (for example after
   Shift+Down) no longer includes that line.
-- Cursors and selections stay where they were after each command.
+- Cursors stay on the same text after each command, and selections cover
+  the quotes added inside them.
 
 New
 ---
@@ -28,7 +33,10 @@ New
   selections. It has no default key binding; run it from the Command
   Palette or add one in your key bindings (the default key bindings
   file suggests Ctrl+K, Ctrl+' or Cmd+K, Cmd+' on macOS).
-- Preferences > Package Settings > ASPComment now opens the default
-  settings and key bindings next to your own, and both are also in the
-  Command Palette as "Preferences: ASPComment Settings" and
-  "Preferences: ASPComment Key Bindings".
+- Preferences > Package Settings > ASPComment now has one Settings and
+  one Key Bindings entry, which open the defaults next to your own file
+  (as two tabs on Sublime Text 2 and Sublime Text 3 builds before 3124).
+  Both are also in the Command Palette as "Preferences: ASPComment
+  Settings" and "Preferences: ASPComment Key Bindings".
+- Manual installs work under any folder name, for example ASPComment-main
+  from GitHub's zip download.
