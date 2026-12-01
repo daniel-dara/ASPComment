@@ -1,4 +1,19 @@
+import os
 import sublime, sublime_plugin
+
+def packageName():
+	# The folder this plugin was installed in, usually "ASPComment" but it can
+	# differ for manual installs (e.g. "ASPComment-main" from a GitHub zip).
+	# Package Control's zipped installs load from "ASPComment.sublime-package".
+	name = os.path.basename(os.path.dirname(os.path.abspath(__file__)))
+	if name.endswith('.sublime-package'):
+		name = name[:-len('.sublime-package')]
+	return name
+
+# Work this out once, while the plugin is loading: on Sublime Text 2 __file__
+# is relative to the folder Sublime is in at that moment, so it can't be
+# resolved correctly later.
+PACKAGE_NAME = packageName()
 
 def settings():
 	# Load lazily: in ST3+ settings aren't available at import time.
@@ -199,11 +214,11 @@ class AspCommentEditSettingsCommand(sublime_plugin.WindowCommand):
 
 		if build >= 3124:
 			self.window.run_command("edit_settings", {
-				"base_file": "${packages}/ASPComment/" + name,
+				"base_file": "${packages}/%s/%s" % (PACKAGE_NAME, name),
 				"default": template
 			})
 		else:
-			for folder in ("ASPComment", "User"):
+			for folder in (PACKAGE_NAME, "User"):
 				self.window.run_command("open_file", {"file": "${packages}/%s/%s" % (folder, name)})
 
 
