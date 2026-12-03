@@ -20,13 +20,22 @@ def settings():
 	# Load lazily: in ST3+ settings aren't available at import time.
 	return sublime.load_settings('ASPComment.sublime-settings')
 
-def is_line_uncommented(line):
+def read_options():
+	# Read the settings once per command, rather than once per line
+	s = settings()
+	return {
+		"allow_double_comments": bool(s.get("allow_double_comments")),
+		"comment_empty_lines": bool(s.get("comment_empty_lines")),
+		"comment_after_indent": bool(s.get("comment_after_indent")),
+	}
+
+def is_line_uncommented(line, options):
 	# A line is uncommented if it doesn't start with a single quote. Empty
 	# lines only count when empty lines are commented.
 	if check_first_char(line, "'"):
 		return False
 
-	return len(line.lstrip()) > 0 or bool(settings().get("comment_empty_lines"))
+	return len(line.lstrip()) > 0 or options["comment_empty_lines"]
 
 def check_first_char(line, char):
 	# Whether the first non-whitespace character of line is char
@@ -35,21 +44,21 @@ def check_first_char(line, char):
 def indent_length(line):
 	return len(line) - len(line.lstrip())
 
-def can_add_comment(line):
+def can_add_comment(line, options):
 	# IF the first character isn't a single quote OR double quotes are allowed
 	# AND the line is not empty or empty lines are allowed
 	# THEN the line can be commented.
-	return ((not check_first_char(line, "'") or settings().get("allow_double_comments")) and
-		(len(line.lstrip()) > 0 or settings().get("comment_empty_lines")))
+	return ((not check_first_char(line, "'") or options["allow_double_comments"]) and
+		(len(line.lstrip()) > 0 or options["comment_empty_lines"]))
 
-def add_comment_to_region(view, edit, region, edits):
+def add_comment_to_region(view, edit, region, edits, options):
 	# Comment out the text in region (a line or the end of one) by inserting a
 	# single quote, rather than replacing the text, so the rest of the line is
 	# untouched. Each edit is recorded in edits for restore_selections.
 	text = view.substr(region)
 
-	if can_add_comment(text):
-		if settings().get("comment_after_indent"):
+	if can_add_comment(text, options):
+		if options["comment_after_indent"]:
 			# preserve indentation by adding quote between leading whitespace
 			# and rest of line
 			point = region.begin() + indent_length(text)
@@ -59,7 +68,7 @@ def add_comment_to_region(view, edit, region, edits):
 		view.insert(edit, point, "'")
 		edits.append((point, 1))
 
-def remove_comment_from_region(view, edit, region, edits):
+def remove_comment_from_region(view, edit, region, edits, options):
 	# IF the first non-whitespace character is a single quote
 	# THEN remove it
 	text = view.substr(region)
@@ -156,9 +165,11 @@ class AspCommentAddCommentCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
 		original, edits = list(self.view.sel()), []
 
+		options = read_options()
+
 		# Add a single quote in front of each selected line
 		for line in selected_lines(self.view):
-			add_comment_to_region(self.view, edit, line, edits)
+			add_comment_to_region(self.view, edit, line, edits, options)
 
 		restore_selections(self.view, original, edits)
 
@@ -168,9 +179,11 @@ class AspCommentRemoveCommentCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
 		original, edits = list(self.view.sel()), []
 
+		options = read_options()
+
 		# Remove the single quote in front of each selected line, if it has one
 		for line in selected_lines(self.view):
-			remove_comment_from_region(self.view, edit, line, edits)
+			remove_comment_from_region(self.view, edit, line, edits, options)
 
 		restore_selections(self.view, original, edits)
 
@@ -180,19 +193,20 @@ class AspCommentToggleCommentCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
 		view = self.view
 		original, edits = list(view.sel()), []
+		options = read_options()
 
 		for block in reversed(selected_blocks(view)):
 			lines = view.lines(block)
 
 			# If any line is uncommented, comment the whole block; otherwise
 			# remove the comments.
-			if any(is_line_uncommented(view.substr(line)) for line in lines):
+			if any(is_line_uncommented(view.substr(line), options) for line in lines):
 				toggle = add_comment_to_region
 			else:
 				toggle = remove_comment_from_region
 
 			for line in reversed(lines):
-				toggle(view, edit, line, edits)
+				toggle(view, edit, line, edits, options)
 
 		restore_selections(view, original, edits)
 
@@ -238,6 +252,7 @@ class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
 	def run(self, edit):
 		view = self.view
 		original, edits = list(view.sel()), []
+		options = read_options()
 		only_cursors = all(region.empty() for region in original)
 
 		for region in reversed(original):
@@ -257,6 +272,6 @@ class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
 					# it is selected. (A line that's empty is still commented when
 					# comment_empty_lines is on.)
 					continue
-				add_comment_to_region(view, edit, sublime.Region(begin, line.end()), edits)
+				add_comment_to_region(view, edit, sublime.Region(begin, line.end()), edits, options)
 
 		restore_selections(view, original, edits)
