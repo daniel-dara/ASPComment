@@ -6,7 +6,7 @@ It works with Sublime Text 2, 3, and 4.
 
 ## Background
 
-ASPComment was written in 2012 for Sublime Text 2, which had no built-in way to comment VBScript with single quotes: in ASP files its Toggle Comment only produced HTML comments (`<!-- -->`), which don't work inside `<% %>` blocks.
+ASPComment was written in 2012 for Sublime Text 2, which had no built-in way to comment VBScript with single quotes. In ASP files, its Toggle Comment only produced HTML comments (`<!-- -->`), which don't work inside `<% %>` blocks.
 
 Since then, Sublime Text 3 and 4's built-in ASP syntax has learned VBScript's comment style. Inside a `<% %>` block, the built-in **Toggle Comment** (`Ctrl+/`, or `Cmd+/` on macOS) comments lines with `' `. In the HTML parts of the file it uses `<!-- -->` instead, which is usually what you want.
 

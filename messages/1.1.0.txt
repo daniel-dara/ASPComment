@@ -8,7 +8,7 @@ Fixed
   They work again.
 - With no selection, Add and Remove now act on the line the cursor is on.
 - In Sublime Text 3, ASPComment's settings were ignored. They now take
-  effect. With the default allow_double_comments: true, toggling a mix of
+  effect. With allow_double_comments on (the default), toggling a mix of
   commented and uncommented lines now adds a second quote to the lines
   that were already commented, as it already did in Sublime Text 4.
 
@@ -28,11 +28,11 @@ New
 ---
 
 - "ASPComment: Comment From Selection" (asp_comment_add_comment_at_selection)
-  keeps the old mid-line behavior: it puts the quote at the start of the
-  selection, commenting out the rest of the line. It's handy with column
-  selections. It has no default key binding; run it from the Command
-  Palette or add one in your key bindings (the default key bindings
-  file suggests Ctrl+K, Ctrl+' or Cmd+K, Cmd+' on macOS).
+  keeps the old mid-line behavior, putting the quote at the start of the
+  selection and commenting out the rest of the line. It's handy with
+  column selections. It has no default key binding, so run it from the
+  Command Palette or add one in your key bindings (the default key
+  bindings file suggests Ctrl+K, Ctrl+' or Cmd+K, Cmd+' on macOS).
 - Preferences > Package Settings > ASPComment now has one Settings and
   one Key Bindings entry, which open the defaults next to your own file
   (as two tabs on Sublime Text 2 and Sublime Text 3 builds before 3124).
