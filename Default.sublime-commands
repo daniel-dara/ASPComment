@@ -1,16 +1,8 @@
 [
-    {
-        "caption": "ASPComment: Comment out current selection in ASP.",
-        "command": "asp_comment_add_comment"
-    },
-
-    {
-        "caption": "ASPComment: Remove ASP comments from current selection.",
-        "command": "asp_comment_remove_comment"
-    },
-
-    {
-        "caption": "ASPComment: Toggle ASP comment on current selection.",
-        "command": "asp_comment_toggle_comment"
-    }
+	{ "caption": "ASPComment: Add Comment", "command": "asp_comment_add_comment" },
+	{ "caption": "ASPComment: Remove Comment", "command": "asp_comment_remove_comment" },
+	{ "caption": "ASPComment: Toggle Comment", "command": "asp_comment_toggle_comment" },
+	{ "caption": "ASPComment: Comment From Selection", "command": "asp_comment_add_comment_at_selection" },
+	{ "caption": "Preferences: ASPComment Settings", "command": "asp_comment_edit_settings", "args": { "kind": "settings" } },
+	{ "caption": "Preferences: ASPComment Key Bindings", "command": "asp_comment_edit_settings", "args": { "kind": "key_bindings" } }
 ]

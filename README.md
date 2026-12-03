@@ -1,51 +1,91 @@
-# Description
+# ASPComment
 
-ASPComment is a plugin for Sublime Text that allows for multi-line commenting with single quotes, a convention used in Classic ASP, VbScript, and Visual Basic. Though Sublime Text has a line commenting shortcut built in, it only supports HTML style comments for "ASP (HTML)" syntax and offers no support for VbScript or Visual Basic, which do not work for ASP blocks. Furthermore it does not (natively) support VbScript or Visual Basic syntax highlighting and contexts.
+ASPComment is a Sublime Text plugin for commenting and uncommenting lines with a single quote (`'`), the comment style used by Classic ASP, VBScript, and Visual Basic. It can add, remove, or toggle comments on every selected line.
 
-ASPComment provides this functionality so that programmers of any language requiring single quote comments can enter comments with ease.
+It works with Sublime Text 2, 3, and 4.
 
-# Installation
+## Background
 
-1. Use the <a href="https://sublime.wbond.net/installation">SublimeText2 Package Manager</a> to install ASPComment.
+ASPComment was written in 2012 for Sublime Text 2, which had no built-in way to comment VBScript with single quotes. In ASP files, its Toggle Comment only produced HTML comments (`<!-- -->`), which don't work inside `<% %>` blocks.
 
-2. You can manually install the package by downloading the zip file and extracting it to the location given in the <a href="http://www.sublimetext.com/docs/3/packages.html">documentation</a>.
+Since then, Sublime Text 3 and 4's built-in ASP syntax has learned VBScript's comment style. Inside a `<% %>` block, the built-in **Toggle Comment** (`Ctrl+/`, or `Cmd+/` on macOS) comments lines with `' `. In the HTML parts of the file it uses `<!-- -->` instead, which is usually what you want.
 
-# Commands
+ASPComment is still useful if you want:
 
-The default keymappings can be viewed by selecting <code>Preferences > Package Settings > ASPComment > Key Bindings - Default</code> from the SublimeText toolmenu. Changes to the keyboard shortcuts should be added to the corresponding "Key Bindings - User" file to override the default mappings rather than erase them.
+- **Comments in VBScript and Visual Basic files.** Sublime Text has no built-in syntax for `.vbs`, `.bas`, or `.cls` files, so its own Toggle Comment does nothing there. ASPComment works on the text itself, so it works in any file.
+- **Separate add and remove commands.** Sublime's built-in command only toggles. With separate commands, you can comment out a block that already contains some commented lines, then later remove exactly one level of comments.
+- **Control over placement.** The quote can go at the start of the line or after its indentation, and empty lines can be commented or skipped. See [Configuration](#configuration).
 
-<b>Note:</b> By default, if no selection is made, any performed action is applied to the line the cursor is currently on.
+## Installation
 
-## Add Comment
+- **Package Control (recommended):** install [Package Control](https://packagecontrol.io/installation), then run **Package Control: Install Package** from the Command Palette and choose **ASPComment**.
+- **Manually:** clone or download this repository into a folder inside your Packages folder (**Preferences > Browse Packages...**). Any folder name works, for example `ASPComment` or `ASPComment-main` from GitHub's zip download. See the [Sublime Text packages documentation](https://www.sublimetext.com/docs/packages.html).
+
+## Commands
+
+All commands are available from the Command Palette (search for "ASPComment").
+
+The add, remove, and toggle commands work on whole lines. Every line a selection touches is affected, even if only part of it is selected. With no selection, they act on the line the cursor is on. A selection that ends at the very start of a line (for example after `Shift+Down`) does not include that line. With multiple cursors or selections, each line is handled once.
+
+### Add Comment
 
     asp_comment_add_comment
 
-Add a single quote (<code>'</code>) to the front of each line in the current selection. Selected lines already starting with a single quote will be ignored. Also note that empty lines are not commented.
+Adds a single quote to the start of each selected line. By default, lines that are already commented get another quote (see `allow_double_comments`), and empty lines are skipped (see `comment_empty_lines`).
 
-## Remove Comment
+### Remove Comment
 
     asp_comment_remove_comment
 
-Remove a single quote <code>'</code> from each line in the current selection that starts with a single quote (ignores whitespace). Any lines without a leading single quote are unmodified.
+Removes one single quote from each selected line that starts with one, ignoring leading whitespace. Other lines are left unchanged.
 
-## Toggle Comment
+### Toggle Comment
 
     asp_comment_toggle_comment
 
-Toggles comments on the current selection. If there is a single uncommented line, then the entire selection is commented. If all lines are commented, the comments are removed. Also note that empty lines are not commented.
+If any selected line is uncommented, comments all of them. If every selected line is already commented, removes one quote from each. Empty lines are skipped unless `comment_empty_lines` is on.
 
-# Configuration
+### Comment From Selection
 
-ASPComment has three settings which modify its behavior. These settings can be modified by adding them to the file found at <code>Preferences > Package Settings > ASPComment > Settings - User</code> with the desired value.
+    asp_comment_add_comment_at_selection
 
-    allow_double_comments
-  
-When this setting is true and the <code>asp_comment_add_comment</code> action is performed, lines already starting with a single quote will still receive an additional single quote.
+Adds a single quote at the start of the selection rather than the start of the line, so the rest of that line is commented out, along with any further lines the selection covers. With a column (box) selection, this comments out the end of each line at the same column, and lines shorter than the box are left unchanged. With no selected text, a quote is inserted at each cursor.
 
-    comment_empty_lines
-  
-When this setting is true, empty lines will receive a single quote when <code>asp_comment_add_comment</code> or <code>asp_comment_toggle_comment</code> are performed.
+## Key Bindings
 
-    comment_after_indent
+| Command | Windows | Linux | macOS |
+| --- | --- | --- | --- |
+| Toggle Comment | `Ctrl+'` | `Ctrl+'` | `Cmd+'` |
+| Remove Comment | `Ctrl+Shift+'` | none | none |
+| Add Comment | none | none | none |
+| Comment From Selection | none | none | none |
 
-When this setting is true and the <code>asp_comment_add_comment</code> action is performed, the single quote will be added after any leading whitespace. This preserves the line's indentation, which can be useful for some Sublime features (such as code folding).
+Package Control [advises packages not to add default key bindings](https://docs.sublimetext.io/guide/package-control/submitting.html), because there aren't enough keys to go round. The bindings above have been the defaults since ASPComment's early releases, so they're kept for existing users. Everything else is left unbound, with commented-out suggestions in the default key bindings file. None of these keys currently clash with Sublime Text's own default key bindings.
+
+To change them, use **Preferences > Package Settings > ASPComment > Key Bindings**, or **Preferences: ASPComment Key Bindings** in the Command Palette. This opens the defaults next to your own key bindings file; add your changes to your own file rather than editing the defaults. (On Sublime Text 2 and early Sublime Text 3 builds, before build 3124, the two files open as separate tabs instead.) For example:
+
+```json
+[
+	{ "keys": ["ctrl+k", "ctrl+'"], "command": "asp_comment_add_comment_at_selection" }
+]
+```
+
+## Configuration
+
+To change a setting, open **Preferences > Package Settings > ASPComment > Settings** (or **Preferences: ASPComment Settings** in the Command Palette) and add it to your own settings file, which opens next to the defaults (or as a separate tab on Sublime Text 2 and early Sublime Text 3 builds). The defaults are:
+
+```json
+{
+	"allow_double_comments": true,
+	"comment_empty_lines": false,
+	"comment_after_indent": false
+}
+```
+
+- **`allow_double_comments`:** when true, Add Comment adds another quote to lines that are already commented. When false, it leaves them alone. With it off, Toggle Comment may remove comments you wrote yourself. Toggling a mix of commented and uncommented lines comments only the uncommented ones, so toggling again removes every line's quote, including the ones that were there before.
+- **`comment_empty_lines`:** when true, Add Comment and Toggle Comment also comment empty lines.
+- **`comment_after_indent`:** when true, the quote goes after the line's leading whitespace instead of at the very start of the line. This keeps the indentation intact, which helps Sublime features such as code folding.
+
+## License
+
+ASPComment is released under the [MIT License](LICENSE).

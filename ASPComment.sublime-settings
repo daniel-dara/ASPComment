@@ -1,5 +1,12 @@
 {
-	"allow_double_comments" : true,
-	"comment_empty_lines" : false,
+	// When true, Add Comment adds another quote to lines that are already
+	// commented. When false, it leaves them alone.
+	"allow_double_comments": true,
+
+	// When true, Add Comment and Toggle Comment also comment empty lines.
+	"comment_empty_lines": false,
+
+	// When true, the quote goes after the line's leading whitespace instead of
+	// at the very start of the line, keeping the indentation intact.
 	"comment_after_indent": false
 }
