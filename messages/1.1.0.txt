@@ -17,8 +17,8 @@ Changed
 
 - Add, Remove, and Toggle now always work on whole lines. Every line a
   selection touches is commented or uncommented, even if only part of it
-  is selected. Previously, a selection starting mid-line put the quote in
-  the middle of the line.
+  is selected. Previously, a selection starting in the middle of a line
+  put the quote there.
 - A selection that ends at the very start of a line (for example after
   Shift+Down) no longer includes that line.
 - Cursors stay on the same text after each command, and selections cover
@@ -28,8 +28,8 @@ New
 ---
 
 - "ASPComment: Comment From Selection" (asp_comment_add_comment_at_selection)
-  keeps the old mid-line behavior, putting the quote at the start of the
-  selection and commenting out the rest of the line. It's handy with
+  keeps the old behavior for partial selections, putting the quote at the
+  start of the selection and commenting out the rest of the line. It's handy with
   column selections. It has no default key binding, so run it from the
   Command Palette or add one in your key bindings (the default key
   bindings file suggests Ctrl+K, Ctrl+' or Cmd+K, Cmd+' on macOS).
