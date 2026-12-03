@@ -1,8 +1,8 @@
 # ASPComment
 
-ASPComment is a Sublime Text plugin for commenting and uncommenting lines with a single quote (`'`), the comment style used by Classic ASP, VBScript and Visual Basic. It can add, remove or toggle comments on every selected line.
+ASPComment is a Sublime Text plugin for commenting and uncommenting lines with a single quote (`'`), the comment style used by Classic ASP, VBScript, and Visual Basic. It can add, remove, or toggle comments on every selected line.
 
-It works with Sublime Text 2, 3 and 4.
+It works with Sublime Text 2, 3, and 4.
 
 ## ASPComment and Sublime's built-in Toggle Comment
 
@@ -25,7 +25,7 @@ ASPComment is still useful if you want:
 
 All commands are available from the Command Palette (search for "ASPComment").
 
-The add, remove and toggle commands work on whole lines. Every line a selection touches is affected, even if only part of it is selected. With no selection, they act on the line the cursor is on. A selection that ends at the very start of a line (for example after `Shift+Down`) does not include that line. With multiple cursors or selections, each line is handled once.
+The add, remove, and toggle commands work on whole lines. Every line a selection touches is affected, even if only part of it is selected. With no selection, they act on the line the cursor is on. A selection that ends at the very start of a line (for example after `Shift+Down`) does not include that line. With multiple cursors or selections, each line is handled once.
 
 ### Add Comment
 

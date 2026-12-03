@@ -15,7 +15,7 @@ Fixed
 Changed
 -------
 
-- Add, Remove and Toggle now always work on whole lines. Every line a
+- Add, Remove, and Toggle now always work on whole lines. Every line a
   selection touches is commented or uncommented, even if only part of it
   is selected. Previously, a selection starting mid-line put the quote in
   the middle of the line.
