@@ -12,9 +12,9 @@ Since then, Sublime Text 3 and 4's built-in ASP syntax has learned VBScript's co
 
 ASPComment is still useful if you want:
 
-- **Separate add and remove commands**, rather than only a toggle. For example, you can comment out a block that already contains some commented lines, then later remove exactly one level of comments.
+- **Separate add and remove commands.** Sublime's built-in command only toggles. With separate commands, you can comment out a block that already contains some commented lines, then later remove exactly one level of comments.
 - **Comments in VBScript and Visual Basic files.** Sublime Text has no built-in syntax for `.vbs`, `.bas`, or `.cls` files, so its own Toggle Comment does nothing there. ASPComment works on the text itself, so it works in any file.
-- **Control over placement**: at the start of the line or after its indentation, with or without commenting empty lines. See [Configuration](#configuration).
+- **Control over placement.** The quote can go at the start of the line or after its indentation, and empty lines can be commented or skipped. See [Configuration](#configuration).
 
 ## Installation
 
@@ -60,7 +60,7 @@ Adds a single quote at the start of the selection rather than the start of the l
 | Add Comment | none | none | none |
 | Comment From Selection | none | none | none |
 
-Package Control [advises packages not to add default key bindings](https://docs.sublimetext.io/guide/package-control/submitting.html), because there aren't enough keys to go round. The bindings above have been the defaults since ASPComment's early releases, so they're kept for existing users. Everything else is left unbound, with commented-out suggestions in the default key bindings file. As far as we know, none of these keys clash with Sublime Text's own default bindings.
+Package Control [advises packages not to add default key bindings](https://docs.sublimetext.io/guide/package-control/submitting.html), because there aren't enough keys to go round. The bindings above have been the defaults since ASPComment's early releases, so they're kept for existing users. Everything else is left unbound, with commented-out suggestions in the default key bindings file. None of these keys currently clash with Sublime Text's own default key bindings.
 
 To change them, use **Preferences > Package Settings > ASPComment > Key Bindings**, or **Preferences: ASPComment Key Bindings** in the Command Palette. This opens the defaults next to your own key bindings file; add your changes to your own file rather than editing the defaults. (On Sublime Text 2 and early Sublime Text 3 builds, before build 3124, the two files open as separate tabs instead.) For example:
 
