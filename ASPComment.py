@@ -1,4 +1,5 @@
 import os
+from bisect import bisect_left, bisect_right
 import sublime, sublime_plugin
 
 def package_name():
@@ -68,20 +69,20 @@ def remove_comment_from_region(view, edit, region, edits):
 		view.erase(edit, sublime.Region(point, point + 1))
 		edits.append((point, -1))
 
-def moved_point(point, edits, is_cursor):
-	# Where an original position ends up after the edits. Edits are made from
-	# the end of the file backwards, so every recorded position is an original
-	# one. A quote inserted exactly at a cursor goes before the cursor; one
-	# inserted where a selection starts or ends goes inside the selection.
-	moved = point
+def moved_point(point, inserts, erases, is_cursor):
+	# Where an original position ends up after the edits. inserts and erases
+	# are the sorted original positions of the inserted and removed quotes
+	# (edits are made from the end of the file backwards, so every recorded
+	# position is an original one). A quote inserted exactly at a cursor goes
+	# before the cursor. A quote inserted exactly where a selection starts goes
+	# inside the selection, and one inserted exactly where it ends stays
+	# outside it.
+	if is_cursor:
+		before = bisect_right(inserts, point)
+	else:
+		before = bisect_left(inserts, point)
 
-	for position, change in edits:
-		if change > 0 and (position < point or (position == point and is_cursor)):
-			moved += 1
-		elif change < 0 and position < point:
-			moved -= 1
-
-	return moved
+	return point + before - bisect_left(erases, point)
 
 def restore_selections(view, original, edits):
 	# Put each cursor and selection back over the same text. Left to itself,
@@ -91,14 +92,18 @@ def restore_selections(view, original, edits):
 	if not edits:
 		return
 
+	# Sorted once, so each position is found with a binary search. This keeps
+	# commands fast even with thousands of cursors.
+	inserts = sorted(position for position, change in edits if change > 0)
+	erases = sorted(position for position, change in edits if change < 0)
 	regions = []
 
 	for region in original:
 		if region.empty():
-			a = b = moved_point(region.a, edits, True)
+			a = b = moved_point(region.a, inserts, erases, True)
 		else:
-			begin = moved_point(region.begin(), edits, False)
-			end = moved_point(region.end(), edits, False)
+			begin = moved_point(region.begin(), inserts, erases, False)
+			end = moved_point(region.end(), inserts, erases, False)
 			# Keep the selection's direction (which end the cursor is on)
 			a, b = (begin, end) if region.a <= region.b else (end, begin)
 
