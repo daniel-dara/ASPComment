@@ -1,7 +1,7 @@
 import os
 import sublime, sublime_plugin
 
-def packageName():
+def package_name():
 	# The folder this plugin was installed in, usually "ASPComment" but it can
 	# differ for manual installs (e.g. "ASPComment-main" from a GitHub zip).
 	# Package Control's zipped installs load from "ASPComment.sublime-package".
@@ -13,62 +13,62 @@ def packageName():
 # Work this out once, while the plugin is loading: on Sublime Text 2 __file__
 # is relative to the folder Sublime is in at that moment, so it can't be
 # resolved correctly later.
-PACKAGE_NAME = packageName()
+PACKAGE_NAME = package_name()
 
 def settings():
 	# Load lazily: in ST3+ settings aren't available at import time.
 	return sublime.load_settings('ASPComment.sublime-settings')
 
-def isLineUncommented(line):
+def is_line_uncommented(line):
 	# A line is uncommented if it doesn't start with a single quote. Empty
 	# lines only count when empty lines are commented.
-	if checkFirstChar(line, "'"):
+	if check_first_char(line, "'"):
 		return False
 
 	return len(line.lstrip()) > 0 or bool(settings().get("comment_empty_lines"))
 
-def checkFirstChar(line, char):
+def check_first_char(line, char):
 	# Whether the first non-whitespace character of line is char
 	return line.lstrip().startswith(char)
 
-def indentLength(line):
+def indent_length(line):
 	return len(line) - len(line.lstrip())
 
-def canAddComment(line):
+def can_add_comment(line):
 	# IF the first character isn't a single quote OR double quotes are allowed
 	# AND the line is not empty or empty lines are allowed
 	# THEN the line can be commented.
-	return ((not checkFirstChar(line, "'") or settings().get("allow_double_comments")) and
+	return ((not check_first_char(line, "'") or settings().get("allow_double_comments")) and
 		(len(line.lstrip()) > 0 or settings().get("comment_empty_lines")))
 
-def addCommentToRegion(view, edit, region, edits):
+def add_comment_to_region(view, edit, region, edits):
 	# Comment out the text in region (a line or the end of one) by inserting a
 	# single quote, rather than replacing the text, so the rest of the line is
-	# untouched. Each edit is recorded in edits for restoreSelections.
+	# untouched. Each edit is recorded in edits for restore_selections.
 	text = view.substr(region)
 
-	if canAddComment(text):
+	if can_add_comment(text):
 		if settings().get("comment_after_indent"):
 			# preserve indentation by adding quote between leading whitespace
 			# and rest of line
-			point = region.begin() + indentLength(text)
+			point = region.begin() + indent_length(text)
 		else:
 			point = region.begin()
 
 		view.insert(edit, point, "'")
 		edits.append((point, 1))
 
-def removeCommentFromRegion(view, edit, region, edits):
+def remove_comment_from_region(view, edit, region, edits):
 	# IF the first non-whitespace character is a single quote
 	# THEN remove it
 	text = view.substr(region)
 
-	if checkFirstChar(text, "'"):
-		point = region.begin() + indentLength(text)
+	if check_first_char(text, "'"):
+		point = region.begin() + indent_length(text)
 		view.erase(edit, sublime.Region(point, point + 1))
 		edits.append((point, -1))
 
-def movedPoint(point, edits, isCursor):
+def moved_point(point, edits, is_cursor):
 	# Where an original position ends up after the edits. Edits are made from
 	# the end of the file backwards, so every recorded position is an original
 	# one. A quote inserted exactly at a cursor goes before the cursor; one
@@ -76,14 +76,14 @@ def movedPoint(point, edits, isCursor):
 	moved = point
 
 	for position, change in edits:
-		if change > 0 and (position < point or (position == point and isCursor)):
+		if change > 0 and (position < point or (position == point and is_cursor)):
 			moved += 1
 		elif change < 0 and position < point:
 			moved -= 1
 
 	return moved
 
-def restoreSelections(view, original, edits):
+def restore_selections(view, original, edits):
 	# Put each cursor and selection back over the same text. Left to itself,
 	# Sublime pushes a selection's start past a quote inserted where it starts,
 	# so the first line's quote would end up outside the selection and the
@@ -95,10 +95,10 @@ def restoreSelections(view, original, edits):
 
 	for region in original:
 		if region.empty():
-			a = b = movedPoint(region.a, edits, True)
+			a = b = moved_point(region.a, edits, True)
 		else:
-			begin = movedPoint(region.begin(), edits, False)
-			end = movedPoint(region.end(), edits, False)
+			begin = moved_point(region.begin(), edits, False)
+			end = moved_point(region.end(), edits, False)
 			# Keep the selection's direction (which end the cursor is on)
 			a, b = (begin, end) if region.a <= region.b else (end, begin)
 
@@ -109,7 +109,7 @@ def restoreSelections(view, original, edits):
 	for region in regions:
 		view.sel().add(region)
 
-def trimEnd(view, region):
+def trim_end(view, region):
 	# A multi-line selection that ends at column 0 (e.g. after Shift+Down)
 	# doesn't include the line it ends on.
 	begin, end = region.begin(), region.end()
@@ -120,14 +120,14 @@ def trimEnd(view, region):
 
 	return sublime.Region(begin, end)
 
-def selectedBlocks(view):
+def selected_blocks(view):
 	# Expand each selection to the whole lines it touches (an empty selection
 	# is the cursor's line) and merge blocks that overlap, so a line touched
 	# by several selections is only handled once.
 	blocks = []
 
 	for region in view.sel():
-		region = trimEnd(view, region)
+		region = trim_end(view, region)
 		block = sublime.Region(view.line(region.begin()).begin(), view.line(region.end()).end())
 
 		if blocks and block.begin() <= blocks[-1].end():
@@ -137,12 +137,12 @@ def selectedBlocks(view):
 
 	return blocks
 
-def selectedLines(view):
+def selected_lines(view):
 	# Every line touched by the selections, last first. Editing from the end of
 	# the file backwards keeps the positions of earlier lines valid.
 	lines = []
 
-	for block in selectedBlocks(view):
+	for block in selected_blocks(view):
 		lines.extend(view.lines(block))
 
 	return reversed(lines)
@@ -152,10 +152,10 @@ class AspCommentAddCommentCommand(sublime_plugin.TextCommand):
 		original, edits = list(self.view.sel()), []
 
 		# Add a single quote in front of each selected line
-		for line in selectedLines(self.view):
-			addCommentToRegion(self.view, edit, line, edits)
+		for line in selected_lines(self.view):
+			add_comment_to_region(self.view, edit, line, edits)
 
-		restoreSelections(self.view, original, edits)
+		restore_selections(self.view, original, edits)
 
 
 
@@ -164,10 +164,10 @@ class AspCommentRemoveCommentCommand(sublime_plugin.TextCommand):
 		original, edits = list(self.view.sel()), []
 
 		# Remove the single quote in front of each selected line, if it has one
-		for line in selectedLines(self.view):
-			removeCommentFromRegion(self.view, edit, line, edits)
+		for line in selected_lines(self.view):
+			remove_comment_from_region(self.view, edit, line, edits)
 
-		restoreSelections(self.view, original, edits)
+		restore_selections(self.view, original, edits)
 
 
 
@@ -176,20 +176,20 @@ class AspCommentToggleCommentCommand(sublime_plugin.TextCommand):
 		view = self.view
 		original, edits = list(view.sel()), []
 
-		for block in reversed(selectedBlocks(view)):
+		for block in reversed(selected_blocks(view)):
 			lines = view.lines(block)
 
 			# If any line is uncommented, comment the whole block; otherwise
 			# remove the comments.
-			if any(isLineUncommented(view.substr(line)) for line in lines):
-				toggle = addCommentToRegion
+			if any(is_line_uncommented(view.substr(line)) for line in lines):
+				toggle = add_comment_to_region
 			else:
-				toggle = removeCommentFromRegion
+				toggle = remove_comment_from_region
 
 			for line in reversed(lines):
 				toggle(view, edit, line, edits)
 
-		restoreSelections(view, original, edits)
+		restore_selections(view, original, edits)
 
 
 
@@ -238,11 +238,11 @@ class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
 				edits.append((region.begin(), 1))
 				continue
 
-			region = trimEnd(view, region)
+			region = trim_end(view, region)
 
 			for line in reversed(view.lines(region)):
 				# Only the part of the first line from the selection onwards
 				begin = max(line.begin(), region.begin())
-				addCommentToRegion(view, edit, sublime.Region(begin, line.end()), edits)
+				add_comment_to_region(view, edit, sublime.Region(begin, line.end()), edits)
 
-		restoreSelections(view, original, edits)
+		restore_selections(view, original, edits)
