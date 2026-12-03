@@ -252,6 +252,11 @@ class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
 			for line in reversed(view.lines(region)):
 				# Only the part of the first line from the selection onwards
 				begin = max(line.begin(), region.begin())
+				if begin == line.end() and begin > line.begin():
+					# The selection starts at the end of this line, so nothing on
+					# it is selected. (A line that's empty is still commented when
+					# comment_empty_lines is on.)
+					continue
 				add_comment_to_region(view, edit, sublime.Region(begin, line.end()), edits)
 
 		restore_selections(view, original, edits)
