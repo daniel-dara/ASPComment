@@ -231,16 +231,20 @@ class AspCommentEditSettingsCommand(sublime_plugin.WindowCommand):
 class AspCommentAddCommentAtSelectionCommand(sublime_plugin.TextCommand):
 	# Comment out from the start of each selection to the end of its line, and
 	# any further lines the selection covers. With a column (box) selection this
-	# comments out the end of each line at the same column. With no selection,
-	# a single quote is inserted at the cursor.
+	# comments out the end of each line at the same column. With only cursors
+	# (no selected text), a single quote is inserted at each cursor. Cursors
+	# alongside selections are left alone: a column selection puts one at the
+	# end of each line shorter than the box, and those lines shouldn't change.
 	def run(self, edit):
 		view = self.view
 		original, edits = list(view.sel()), []
+		only_cursors = all(region.empty() for region in original)
 
 		for region in reversed(original):
 			if region.empty():
-				view.insert(edit, region.begin(), "'")
-				edits.append((region.begin(), 1))
+				if only_cursors:
+					view.insert(edit, region.begin(), "'")
+					edits.append((region.begin(), 1))
 				continue
 
 			region = trim_end(view, region)

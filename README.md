@@ -49,7 +49,7 @@ If any selected line is uncommented, comments all of them. If every selected lin
 
     asp_comment_add_comment_at_selection
 
-Adds a single quote at the start of the selection rather than the start of the line, so the rest of that line is commented out, along with any further lines the selection covers. With a column (box) selection, this comments out the end of each line at the same column. With no selection, a quote is inserted at the cursor.
+Adds a single quote at the start of the selection rather than the start of the line, so the rest of that line is commented out, along with any further lines the selection covers. With a column (box) selection, this comments out the end of each line at the same column, and lines shorter than the box are left unchanged. With no selected text, a quote is inserted at each cursor.
 
 ## Key Bindings
 
