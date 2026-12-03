@@ -12,8 +12,8 @@ Since then, Sublime Text 3 and 4's built-in ASP syntax has learned VBScript's co
 
 ASPComment is still useful if you want:
 
-- **Separate add and remove commands.** Sublime's built-in command only toggles. With separate commands, you can comment out a block that already contains some commented lines, then later remove exactly one level of comments.
 - **Comments in VBScript and Visual Basic files.** Sublime Text has no built-in syntax for `.vbs`, `.bas`, or `.cls` files, so its own Toggle Comment does nothing there. ASPComment works on the text itself, so it works in any file.
+- **Separate add and remove commands.** Sublime's built-in command only toggles. With separate commands, you can comment out a block that already contains some commented lines, then later remove exactly one level of comments.
 - **Control over placement.** The quote can go at the start of the line or after its indentation, and empty lines can be commented or skipped. See [Configuration](#configuration).
 
 ## Installation
