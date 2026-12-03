@@ -43,7 +43,7 @@ Removes one single quote from each selected line that starts with one, ignoring 
 
     asp_comment_toggle_comment
 
-If any selected line is uncommented, comments all of them. If every selected line is already commented, removes one quote from each. Empty lines are skipped.
+If any selected line is uncommented, comments all of them. If every selected line is already commented, removes one quote from each. Empty lines are skipped unless `comment_empty_lines` is on.
 
 ### Comment From Selection
 
@@ -82,7 +82,7 @@ To change a setting, open **Preferences > Package Settings > ASPComment > Settin
 }
 ```
 
-- **`allow_double_comments`:** when true, Add Comment adds another quote to lines that are already commented. When false, it leaves them alone.
+- **`allow_double_comments`:** when true, Add Comment adds another quote to lines that are already commented. When false, it leaves them alone. With it off, Toggle Comment may remove comments you wrote yourself. Toggling a mix of commented and uncommented lines comments only the uncommented ones, so toggling again removes every line's quote, including the ones that were there before.
 - **`comment_empty_lines`:** when true, Add Comment and Toggle Comment also comment empty lines.
 - **`comment_after_indent`:** when true, the quote goes after the line's leading whitespace instead of at the very start of the line. This keeps the indentation intact, which helps Sublime features such as code folding.
 
