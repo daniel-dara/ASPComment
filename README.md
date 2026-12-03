@@ -4,7 +4,7 @@ ASPComment is a Sublime Text plugin for commenting and uncommenting lines with a
 
 It works with Sublime Text 2, 3, and 4.
 
-## ASPComment and Sublime's built-in Toggle Comment
+## Background
 
 ASPComment was written in 2012 for Sublime Text 2, which had no built-in way to comment VBScript with single quotes: in ASP files its Toggle Comment only produced HTML comments (`<!-- -->`), which don't work inside `<% %>` blocks.
 
